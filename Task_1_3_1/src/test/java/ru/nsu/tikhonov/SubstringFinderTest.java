@@ -1,5 +1,9 @@
 package ru.nsu.tikhonov;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -8,13 +12,8 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Тесты для проверки алгоритма поиска подстроки.
@@ -142,7 +141,7 @@ class SubstringFinderTest {
      * Обработка ситуации, когда файл не существует.
      */
     @Test
-    void throwsIOExceptionWhenFileDoesNotExist() {
+    void failsWhenFileDoesNotExist() {
         Path file = tempDir.resolve("missing.txt");
 
         assertThrows(
