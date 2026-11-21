@@ -28,14 +28,17 @@ public class SubstringFinder {
 
         try (BufferedReader reader = Files.newBufferedReader(
                 Paths.get(fileName), StandardCharsets.UTF_8)) {
+            char[] buffer = new char[8192];
             long textIndex = 0;
             int matched = 0;
-            int currentChar;
-            while ((currentChar = reader.read()) != -1) {
-                while (matched > 0 && currentChar != pattern[matched]) {
+            int charsRead;
+            while ((charsRead = reader.read(buffer)) != -1) {
+                for (int i = 0; i < charsRead; i++) {
+                    char ch = buffer[i];
+                while (matched > 0 && ch != pattern[matched]) {
                     matched = prefix[matched - 1];
                 }
-                if (currentChar == pattern[matched]) {
+                if (ch == pattern[matched]) {
                     matched++;
                 }
                 if (matched == pattern.length) {
@@ -45,6 +48,7 @@ public class SubstringFinder {
                 textIndex++;
             }
         }
+    }
         return result;
     }
 
