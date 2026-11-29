@@ -42,8 +42,8 @@ public class ExamSession {
 
         if (type != GradeType.EXAM && type != GradeType.DIFFERENTIATED_CREDIT) {
             throw new IllegalArgumentException(
-                    "В экзаменационную сессию можно добавлять только экзамены " +
-                            "и дифференцированные зачёты"
+                    "В экзаменационную сессию можно добавлять только экзамены "
+                            + "и дифференцированные зачёты"
             );
         }
 

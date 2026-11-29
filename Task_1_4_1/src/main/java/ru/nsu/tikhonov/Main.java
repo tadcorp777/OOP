@@ -4,19 +4,16 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
-
 import ru.nsu.tikhonov.model.EducationType;
 import ru.nsu.tikhonov.model.ExamSession;
 import ru.nsu.tikhonov.model.Grade;
-import ru.nsu.tikhonov.model.Gradebook;
 import ru.nsu.tikhonov.model.GradeType;
+import ru.nsu.tikhonov.model.GradeValue;
+import ru.nsu.tikhonov.model.Gradebook;
+import ru.nsu.tikhonov.model.Semester;
 import ru.nsu.tikhonov.model.Student;
 import ru.nsu.tikhonov.model.Subject;
-import ru.nsu.tikhonov.model.Semester;
-import ru.nsu.tikhonov.model.GradeValue;
 import ru.nsu.tikhonov.service.GradebookService;
-
-
 
 /**
  * Главный класс приложения электронной зачётной книжки.
@@ -118,8 +115,8 @@ public class Main {
         System.out.println("       ЭЛЕКТРОННАЯ ЗАЧЁТКА");
         System.out.println("================================");
         System.out.println("Студент: " + student.getFullName());
-        System.out.println("Форма обучения: " +
-                getEducationTypeName(student.getEducationType()));
+        System.out.println("Форма обучения: "
+                + getEducationTypeName(student.getEducationType()));
 
         System.out.println("\n1. Добавить семестр");
         System.out.println("2. Добавить экзаменационную сессию");
@@ -294,8 +291,8 @@ public class Main {
         System.out.println("\nВыберите семестр:");
 
         for (int i = 0; i < semesters.size(); i++) {
-            System.out.println((i + 1) + ". Семестр №" +
-                    semesters.get(i).getNumber());
+            System.out.println((i + 1) + ". Семестр №"
+                    + semesters.get(i).getNumber());
         }
 
         int choice = readInt(scanner, "Ваш выбор: ", 1, semesters.size());
@@ -324,8 +321,8 @@ public class Main {
             ExamSession session = sessions.get(i);
 
             System.out.println(
-                    (i + 1) + ". " +
-                            session.getStartDate() + " — " + session.getEndDate()
+                    (i + 1) + ". "
+                            + session.getStartDate() + " — " + session.getEndDate()
             );
         }
 
@@ -369,8 +366,8 @@ public class Main {
 
                 for (ExamSession session : sessions) {
                     System.out.println(
-                            "  " + session.getStartDate() +
-                                    " — " + session.getEndDate()
+                            "  " + session.getStartDate()
+                                    + " — " + session.getEndDate()
                     );
                 }
             }
@@ -382,10 +379,10 @@ public class Main {
      */
     private static void printGrade(Grade grade) {
         System.out.println(
-                "  Дисциплина: " + grade.getSubject().getName() +
-                        " | Вид контроля: " + getGradeTypeName(grade.getGradeType()) +
-                        " | Оценка: " + getGradeValueName(grade.getGradeValue()) +
-                        " | Дата: " + grade.getDate()
+                "  Дисциплина: " + grade.getSubject().getName()
+                        + " | Вид контроля: " + getGradeTypeName(grade.getGradeType())
+                        + " | Оценка: " + getGradeValueName(grade.getGradeValue())
+                        + " | Дата: " + grade.getDate()
         );
     }
 
@@ -431,8 +428,8 @@ public class Main {
 
         if (service.canGetRedDiploma(gradebook)) {
             System.out.println(
-                    "Текущее состояние зачётной книжки позволяет претендовать " +
-                            "на красный диплом."
+                    "Текущее состояние зачётной книжки позволяет претендовать "
+                            + "на красный диплом."
             );
         } else {
             System.out.println(
@@ -452,8 +449,8 @@ public class Main {
 
         if (service.canGetIncreasedScholarship(gradebook)) {
             System.out.println(
-                    "Текущие оценки соответствуют принятому критерию " +
-                            "повышенной стипендии."
+                    "Текущие оценки соответствуют принятому критерию "
+                            + "повышенной стипендии."
             );
         } else {
             System.out.println(

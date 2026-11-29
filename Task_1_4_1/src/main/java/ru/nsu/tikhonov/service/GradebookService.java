@@ -4,15 +4,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import ru.nsu.tikhonov.model.EducationType;
 import ru.nsu.tikhonov.model.ExamSession;
 import ru.nsu.tikhonov.model.Grade;
-import ru.nsu.tikhonov.model.Gradebook;
 import ru.nsu.tikhonov.model.GradeType;
-import ru.nsu.tikhonov.model.Student;
-import ru.nsu.tikhonov.model.Semester;
 import ru.nsu.tikhonov.model.GradeValue;
+import ru.nsu.tikhonov.model.Gradebook;
+import ru.nsu.tikhonov.model.Semester;
+import ru.nsu.tikhonov.model.Student;
 
 /**
  * Содержит бизнес-логику работы с электронной зачётной книжкой.

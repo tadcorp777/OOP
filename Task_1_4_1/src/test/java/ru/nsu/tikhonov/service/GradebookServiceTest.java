@@ -1,10 +1,13 @@
 package ru.nsu.tikhonov.service;
 
-import java.time.LocalDate;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import ru.nsu.tikhonov.model.EducationType;
 import ru.nsu.tikhonov.model.ExamSession;
 import ru.nsu.tikhonov.model.Grade;
@@ -14,11 +17,6 @@ import ru.nsu.tikhonov.model.Gradebook;
 import ru.nsu.tikhonov.model.Semester;
 import ru.nsu.tikhonov.model.Student;
 import ru.nsu.tikhonov.model.Subject;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Проверяет работу сервиса электронной зачётной книжки.
@@ -46,7 +44,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
 
         Semester firstSemester = new Semester(1);
 
@@ -352,7 +350,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester semester = new Semester(1);
 
         semester.addGrade(new Grade(
@@ -406,7 +404,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester semester = new Semester(1);
 
         semester.addGrade(new Grade(
