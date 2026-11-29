@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"ru.nsu.tikhonov"},{"l":"ru.nsu.tikhonov.model"},{"l":"ru.nsu.tikhonov.service"}];updateSearchResults();
