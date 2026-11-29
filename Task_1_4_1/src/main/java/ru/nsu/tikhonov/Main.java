@@ -1,13 +1,22 @@
-
 package ru.nsu.tikhonov;
-
-import ru.nsu.tikhonov.model.*;
-import ru.nsu.tikhonov.service.GradebookService;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
+
+import ru.nsu.tikhonov.model.EducationType;
+import ru.nsu.tikhonov.model.ExamSession;
+import ru.nsu.tikhonov.model.Grade;
+import ru.nsu.tikhonov.model.Gradebook;
+import ru.nsu.tikhonov.model.GradeType;
+import ru.nsu.tikhonov.model.Student;
+import ru.nsu.tikhonov.model.Subject;
+import ru.nsu.tikhonov.model.Semester;
+import ru.nsu.tikhonov.model.GradeValue;
+import ru.nsu.tikhonov.service.GradebookService;
+
+
 
 /**
  * Главный класс приложения электронной зачётной книжки.
@@ -36,7 +45,7 @@ public class Main {
         System.out.println("================================");
 
         System.out.print("Введите ФИО студента: ");
-        String fullName = readNonEmptyLine(scanner);
+        final String fullName = readNonEmptyLine(scanner);
 
         System.out.println("\nВыберите форму обучения:");
         System.out.println("1. Бюджетная");

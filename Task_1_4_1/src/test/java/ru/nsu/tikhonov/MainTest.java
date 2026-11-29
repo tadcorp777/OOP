@@ -1,9 +1,4 @@
-
 package ru.nsu.tikhonov;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -11,7 +6,11 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Проверяет работу консольного интерфейса электронной зачётной книжки.
@@ -50,9 +49,9 @@ class MainTest {
     @Test
     void createsStudentAndExits() {
         String output = runApplication(
-                "Иванов Иван Иванович\n" +
-                        "1\n" +
-                        "0\n"
+                "Иванов Иван Иванович\n"
+                        + "1\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains("Иванов Иван Иванович"));
@@ -66,12 +65,12 @@ class MainTest {
     @Test
     void addsSemesterAndDisplaysEmptyGradebook() {
         String output = runApplication(
-                "Иванов Иван Иванович\n" +
-                        "1\n" +
-                        "1\n" +
-                        "1\n" +
-                        "4\n" +
-                        "0\n"
+                "Иванов Иван Иванович\n"
+                        + "1\n"
+                        + "1\n"
+                        + "1\n"
+                        + "4\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains("Семестр успешно добавлен."));
@@ -86,31 +85,31 @@ class MainTest {
     @Test
     void addsGradesAndCalculatesAverage() {
         String output = runApplication(
-                "Иванов Иван Иванович\n" +
-                        "1\n" +
+                "Иванов Иван Иванович\n"
+                        + "1\n"
 
-                        "1\n" +
-                        "1\n" +
+                        + "1\n"
+                        + "1\n"
 
-                        "3\n" +
-                        "1\n" +
-                        "1\n" +
-                        "1\n" +
-                        "Математика\n" +
-                        "1\n" +
-                        "2026-01-05\n" +
+                        + "3\n"
+                        + "1\n"
+                        + "1\n"
+                        + "1\n"
+                        + "Математика\n"
+                        + "1\n"
+                        + "2026-01-05\n"
 
-                        "3\n" +
-                        "1\n" +
-                        "1\n" +
-                        "6\n" +
-                        "ВКР\n" +
-                        "1\n" +
-                        "2026-01-20\n" +
+                        + "3\n"
+                        + "1\n"
+                        + "1\n"
+                        + "6\n"
+                        + "ВКР\n"
+                        + "1\n"
+                        + "2026-01-20\n"
 
-                        "4\n" +
-                        "5\n" +
-                        "0\n"
+                        + "4\n"
+                        + "5\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains("Оценка успешно добавлена."));
@@ -128,37 +127,37 @@ class MainTest {
     @Test
     void addsExamAndDifferentiatedCredit() {
         String output = runApplication(
-                "Петров Пётр Петрович\n" +
-                        "2\n" +
+                "Петров Пётр Петрович\n"
+                        + "2\n"
 
-                        "1\n" +
-                        "1\n" +
+                        + "1\n"
+                        + "1\n"
 
-                        "2\n" +
-                        "1\n" +
-                        "2026-01-10\n" +
-                        "2026-01-20\n" +
+                        + "2\n"
+                        + "1\n"
+                        + "2026-01-10\n"
+                        + "2026-01-20\n"
 
-                        "3\n" +
-                        "1\n" +
-                        "2\n" +
-                        "1\n" +
-                        "1\n" +
-                        "Математика\n" +
-                        "2\n" +
-                        "2026-01-15\n" +
+                        + "3\n"
+                        + "1\n"
+                        + "2\n"
+                        + "1\n"
+                        + "1\n"
+                        + "Математика\n"
+                        + "2\n"
+                        + "2026-01-15\n"
 
-                        "3\n" +
-                        "1\n" +
-                        "2\n" +
-                        "1\n" +
-                        "2\n" +
-                        "Физика\n" +
-                        "1\n" +
-                        "2026-01-16\n" +
+                        + "3\n"
+                        + "1\n"
+                        + "2\n"
+                        + "1\n"
+                        + "2\n"
+                        + "Физика\n"
+                        + "1\n"
+                        + "2026-01-16\n"
 
-                        "4\n" +
-                        "0\n"
+                        + "4\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains("Экзаменационная сессия успешно добавлена."));
@@ -174,25 +173,25 @@ class MainTest {
     @Test
     void displaysAllCalculationResults() {
         String output = runApplication(
-                "Сидоров Сидор Сидорович\n" +
-                        "2\n" +
+                "Сидоров Сидор Сидорович\n"
+                        + "2\n"
 
-                        "1\n" +
-                        "1\n" +
+                        + "1\n"
+                        + "1\n"
 
-                        "3\n" +
-                        "1\n" +
-                        "1\n" +
-                        "1\n" +
-                        "Математика\n" +
-                        "1\n" +
-                        "2026-01-05\n" +
+                        + "3\n"
+                        + "1\n"
+                        + "1\n"
+                        + "1\n"
+                        + "Математика\n"
+                        + "1\n"
+                        + "2026-01-05\n"
 
-                        "5\n" +
-                        "6\n" +
-                        "7\n" +
-                        "8\n" +
-                        "0\n"
+                        + "5\n"
+                        + "6\n"
+                        + "7\n"
+                        + "8\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains("Средний балл за всё время обучения: 5"));
@@ -207,14 +206,14 @@ class MainTest {
     @Test
     void handlesIncorrectInput() {
         String output = runApplication(
-                "\n" +
-                        "Сидоров Сидор Сидорович\n" +
-                        "abc\n" +
-                        "9\n" +
-                        "1\n" +
-                        "abc\n" +
-                        "9\n" +
-                        "0\n"
+                "\n"
+                        + "Сидоров Сидор Сидорович\n"
+                        + "abc\n"
+                        + "9\n"
+                        + "1\n"
+                        + "abc\n"
+                        + "9\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains(
@@ -233,12 +232,12 @@ class MainTest {
     @Test
     void handlesOperationsWithoutSemester() {
         String output = runApplication(
-                "Иванов Иван Иванович\n" +
-                        "1\n" +
-                        "2\n" +
-                        "3\n" +
-                        "4\n" +
-                        "0\n"
+                "Иванов Иван Иванович\n"
+                        + "1\n"
+                        + "2\n"
+                        + "3\n"
+                        + "4\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains("Сначала необходимо добавить семестр."));
@@ -252,17 +251,17 @@ class MainTest {
     @Test
     void handlesMissingExamSession() {
         String output = runApplication(
-                "Иванов Иван Иванович\n" +
-                        "1\n" +
+                "Иванов Иван Иванович\n"
+                        + "1\n"
 
-                        "1\n" +
-                        "1\n" +
+                        + "1\n"
+                        + "1\n"
 
-                        "3\n" +
-                        "1\n" +
-                        "2\n" +
+                        + "3\n"
+                        + "1\n"
+                        + "2\n"
 
-                        "0\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains(
@@ -277,19 +276,19 @@ class MainTest {
     @Test
     void handlesInvalidDates() {
         String output = runApplication(
-                "Иванов Иван Иванович\n" +
-                        "1\n" +
+                "Иванов Иван Иванович\n"
+                        + "1\n"
 
-                        "1\n" +
-                        "1\n" +
+                        + "1\n"
+                        + "1\n"
 
-                        "2\n" +
-                        "1\n" +
-                        "not-a-date\n" +
-                        "2026-01-20\n" +
-                        "2026-01-10\n" +
+                        + "2\n"
+                        + "1\n"
+                        + "not-a-date\n"
+                        + "2026-01-20\n"
+                        + "2026-01-10\n"
 
-                        "0\n"
+                        + "0\n"
         );
 
         assertTrue(output.contains(

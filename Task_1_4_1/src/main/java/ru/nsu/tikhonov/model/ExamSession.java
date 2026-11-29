@@ -47,8 +47,8 @@ public class ExamSession {
             );
         }
 
-        if (grade.getDate().isBefore(startDate) ||
-                grade.getDate().isAfter(endDate)) {
+        if (grade.getDate().isBefore(startDate)
+                || grade.getDate().isAfter(endDate)) {
             throw new IllegalArgumentException(
                     "Дата оценки не входит в период экзаменационной сессии"
             );

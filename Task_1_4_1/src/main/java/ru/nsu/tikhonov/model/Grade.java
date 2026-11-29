@@ -20,8 +20,8 @@ public class Grade {
             GradeValue gradeValue,
             LocalDate date
     ) {
-        if (subject == null || gradeType == null ||
-                gradeValue == null || date == null) {
+        if (subject == null || gradeType == null
+                || gradeValue == null || date == null) {
             throw new IllegalArgumentException("Поля оценки не могут быть null");
         }
 
