@@ -30,4 +30,14 @@ public enum GradeValue {
     public boolean isNumeric() {
         return numericValue != null;
     }
+
+    /**
+     * Проверяет, является ли результат положительным.
+     */
+    public boolean isPositive() {
+        return this == EXCELLENT
+                || this == GOOD
+                || this == SATISFACTORY
+                || this == PASS;
+    }
 }

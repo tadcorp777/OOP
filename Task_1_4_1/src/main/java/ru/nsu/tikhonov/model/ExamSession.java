@@ -18,11 +18,15 @@ public class ExamSession {
      */
     public ExamSession(LocalDate startDate, LocalDate endDate) {
         if (startDate == null || endDate == null) {
-            throw new IllegalArgumentException("Даты сессии не могут быть null");
+            throw new IllegalArgumentException(
+                    "Даты сессии не могут быть null"
+            );
         }
 
         if (startDate.isAfter(endDate)) {
-            throw new IllegalArgumentException("Дата начала не может быть позже даты окончания");
+            throw new IllegalArgumentException(
+                    "Дата начала не может быть позже даты окончания"
+            );
         }
 
         this.startDate = startDate;
@@ -40,7 +44,8 @@ public class ExamSession {
 
         GradeType type = grade.getGradeType();
 
-        if (type != GradeType.EXAM && type != GradeType.DIFFERENTIATED_CREDIT) {
+        if (type != GradeType.EXAM
+                && type != GradeType.DIFFERENTIATED_CREDIT) {
             throw new IllegalArgumentException(
                     "В экзаменационную сессию можно добавлять только экзамены "
                             + "и дифференцированные зачёты"
@@ -55,6 +60,7 @@ public class ExamSession {
         }
 
         grades.add(grade);
+        grade.getSubject().addGrade(grade);
     }
 
     /**
@@ -75,6 +81,8 @@ public class ExamSession {
      * Возвращает список оценок сессии.
      */
     public List<Grade> getGrades() {
-        return Collections.unmodifiableList(new ArrayList<>(grades));
+        return Collections.unmodifiableList(
+                new ArrayList<>(grades)
+        );
     }
 }

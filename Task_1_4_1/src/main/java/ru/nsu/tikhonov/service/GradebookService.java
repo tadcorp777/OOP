@@ -3,7 +3,9 @@ package ru.nsu.tikhonov.service;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+
 import ru.nsu.tikhonov.model.EducationType;
 import ru.nsu.tikhonov.model.ExamSession;
 import ru.nsu.tikhonov.model.Grade;
@@ -23,13 +25,22 @@ public class GradebookService {
      */
     public double calculateAverageGrade(Gradebook gradebook) {
         if (gradebook == null) {
-            throw new IllegalArgumentException("Зачётная книжка не может быть null");
+            throw new IllegalArgumentException(
+                    "Зачётная книжка не может быть null"
+            );
         }
+
+        List<Grade> latestGrades = new ArrayList<>(
+                getLatestPositiveGradesBySubject(
+                        gradebook.getAllGrades(),
+                        null
+                ).values()
+        );
 
         int sum = 0;
         int count = 0;
 
-        for (Grade grade : gradebook.getAllGrades()) {
+        for (Grade grade : latestGrades) {
             GradeValue value = grade.getGradeValue();
 
             if (value.isNumeric()) {
@@ -51,7 +62,9 @@ public class GradebookService {
      */
     public boolean canTransferToBudget(Gradebook gradebook) {
         if (gradebook == null) {
-            throw new IllegalArgumentException("Зачётная книжка не может быть null");
+            throw new IllegalArgumentException(
+                    "Зачётная книжка не может быть null"
+            );
         }
 
         Student student = gradebook.getStudent();
@@ -66,16 +79,38 @@ public class GradebookService {
             return false;
         }
 
+        List<Grade> examGrades = new ArrayList<>();
+
         int size = sessions.size();
 
         for (int i = size - 2; i < size; i++) {
-            ExamSession session = sessions.get(i);
-
-            for (Grade grade : session.getGrades()) {
-                if (grade.getGradeType() == GradeType.EXAM
-                        && grade.getGradeValue() == GradeValue.SATISFACTORY) {
-                    return false;
+            for (Grade grade : sessions.get(i).getGrades()) {
+                if (grade.getGradeType() == GradeType.EXAM) {
+                    examGrades.add(grade);
                 }
+            }
+        }
+
+        if (examGrades.isEmpty()) {
+            return false;
+        }
+
+        Map<String, Grade> latestExamGrades =
+                getLatestPositiveGradesBySubject(
+                        examGrades,
+                        GradeType.EXAM
+                );
+
+        if (!hasPositiveGradeForEverySubject(
+                examGrades,
+                latestExamGrades
+        )) {
+            return false;
+        }
+
+        for (Grade grade : latestExamGrades.values()) {
+            if (grade.getGradeValue() == GradeValue.SATISFACTORY) {
+                return false;
             }
         }
 
@@ -87,7 +122,9 @@ public class GradebookService {
      */
     public boolean canGetRedDiploma(Gradebook gradebook) {
         if (gradebook == null) {
-            throw new IllegalArgumentException("Зачётная книжка не может быть null");
+            throw new IllegalArgumentException(
+                    "Зачётная книжка не может быть null"
+            );
         }
 
         List<Grade> finalGrades = getLastGradesBySubject(gradebook);
@@ -115,7 +152,38 @@ public class GradebookService {
             return false;
         }
 
+        if (hasSatisfactoryExamOrDifferentiatedCredit(gradebook)) {
+            return false;
+        }
+
         return hasExcellentQualificationWork(gradebook);
+    }
+
+    /**
+     * Проверяет отсутствие итоговых троек по экзаменам
+     * и дифференцированным зачётам.
+     */
+    private boolean hasSatisfactoryExamOrDifferentiatedCredit(
+            Gradebook gradebook
+    ) {
+        for (GradeType type : List.of(
+                GradeType.EXAM,
+                GradeType.DIFFERENTIATED_CREDIT
+        )) {
+            Map<String, Grade> latestGrades =
+                    getLatestPositiveGradesBySubject(
+                            gradebook.getAllGrades(),
+                            type
+                    );
+
+            for (Grade grade : latestGrades.values()) {
+                if (grade.getGradeValue() == GradeValue.SATISFACTORY) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -124,7 +192,9 @@ public class GradebookService {
      */
     public boolean canGetIncreasedScholarship(Gradebook gradebook) {
         if (gradebook == null) {
-            throw new IllegalArgumentException("Зачётная книжка не может быть null");
+            throw new IllegalArgumentException(
+                    "Зачётная книжка не может быть null"
+            );
         }
 
         List<Semester> semesters = gradebook.getSemesters();
@@ -134,18 +204,30 @@ public class GradebookService {
         }
 
         Semester currentSemester = semesters.get(semesters.size() - 1);
-        List<Grade> grades = currentSemester.getGrades();
+
+        List<Grade> currentGrades = currentSemester.getGrades();
+
+        if (currentGrades.isEmpty()) {
+            return false;
+        }
+
+        Map<String, Grade> latestGrades =
+                getLatestPositiveGradesBySubject(
+                        currentGrades,
+                        null
+                );
+
+        if (!hasPositiveGradeForEverySubject(
+                currentGrades,
+                latestGrades
+        )) {
+            return false;
+        }
 
         boolean hasNumericGrade = false;
 
-        for (Grade grade : grades) {
+        for (Grade grade : latestGrades.values()) {
             GradeValue value = grade.getGradeValue();
-
-            if (value == GradeValue.FAIL
-                    || value == GradeValue.SATISFACTORY
-                    || value == GradeValue.UNSATISFACTORY) {
-                return false;
-            }
 
             if (value.isNumeric()) {
                 hasNumericGrade = true;
@@ -160,49 +242,202 @@ public class GradebookService {
     }
 
     /**
-     * Получает последние оценки по каждой дисциплине.
+     * Получает последние положительные оценки по каждому предмету.
      */
-    private List<Grade> getLastGradesBySubject(Gradebook gradebook) {
-        Map<String, Grade> lastGrades = new HashMap<>();
+    private Map<String, Grade> getLatestPositiveGradesBySubject(
+            List<Grade> grades,
+            GradeType requiredType
+    ) {
+        Map<String, Grade> latestGrades = new HashMap<>();
 
-        for (Grade grade : gradebook.getAllGrades()) {
-            if (grade.getGradeType() == GradeType.QUALIFICATION_WORK) {
+        for (Grade grade : grades) {
+            if (!grade.getGradeValue().isPositive()) {
                 continue;
             }
 
-            if (!grade.getGradeValue().isNumeric()) {
+            if (requiredType != null
+                    && grade.getGradeType() != requiredType) {
                 continue;
             }
 
-            String subjectName = grade.getSubject().getName();
-            Grade previousGrade = lastGrades.get(subjectName);
+            String subjectName = normalizeSubjectName(
+                    grade.getSubject().getName()
+            );
+
+            Grade previousGrade = latestGrades.get(subjectName);
 
             if (previousGrade == null
                     || !grade.getDate().isBefore(previousGrade.getDate())) {
-                lastGrades.put(subjectName, grade);
+                latestGrades.put(subjectName, grade);
             }
         }
 
-        return new ArrayList<>(lastGrades.values());
+        return latestGrades;
     }
 
     /**
-     * Проверяет последнюю выставленную оценку
-     * за квалификационную работу.
+     * Проверяет, имеется ли положительная оценка по каждой дисциплине
+     * из переданного списка.
      */
-    private boolean hasExcellentQualificationWork(Gradebook gradebook) {
-        Grade qualificationWork = null;
+    private boolean hasPositiveGradeForEverySubject(
+            List<Grade> grades,
+            Map<String, Grade> latestGrades
+    ) {
+        if (grades.isEmpty()) {
+            return false;
+        }
 
-        for (Grade grade : gradebook.getAllGrades()) {
-            if (grade.getGradeType() == GradeType.QUALIFICATION_WORK) {
-                if (qualificationWork == null
-                        || !grade.getDate().isBefore(qualificationWork.getDate())) {
-                    qualificationWork = grade;
-                }
+        for (Grade grade : grades) {
+            String subjectName = normalizeSubjectName(
+                    grade.getSubject().getName()
+            );
+
+            if (!latestGrades.containsKey(subjectName)) {
+                return false;
             }
         }
 
-        return qualificationWork == null
-                || qualificationWork.getGradeValue() == GradeValue.EXCELLENT;
+        return true;
+    }
+
+    /**
+     * Проверяет, остались ли дисциплины без положительной попытки
+     * для указанного вида контроля.
+     */
+    private boolean hasUnresolvedAttempts(
+            List<Grade> grades,
+            GradeType gradeType
+    ) {
+        List<Grade> filteredGrades = getGradesByType(grades, gradeType);
+
+        if (filteredGrades.isEmpty()) {
+            return false;
+        }
+
+        Map<String, Grade> latestGrades =
+                getLatestPositiveGradesBySubject(
+                        filteredGrades,
+                        gradeType
+                );
+
+        return !hasPositiveGradeForEverySubject(
+                filteredGrades,
+                latestGrades
+        );
+    }
+
+    /**
+     * Проверяет, имеется ли последняя положительная
+     * удовлетворительная оценка по указанному виду контроля.
+     */
+    private boolean hasSatisfactoryGrade(
+            List<Grade> grades,
+            GradeType gradeType
+    ) {
+        Map<String, Grade> latestGrades =
+                getLatestPositiveGradesBySubject(
+                        grades,
+                        gradeType
+                );
+
+        for (Grade grade : latestGrades.values()) {
+            if (grade.getGradeValue() == GradeValue.SATISFACTORY) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Возвращает последние положительные числовые оценки
+     * по дисциплинам, исключая квалификационную работу.
+     */
+    private List<Grade> getLastGradesBySubject(Gradebook gradebook) {
+        List<Grade> grades = new ArrayList<>();
+
+        for (Grade grade : gradebook.getAllGrades()) {
+            if (grade.getGradeType() != GradeType.QUALIFICATION_WORK) {
+                grades.add(grade);
+            }
+        }
+
+        Map<String, Grade> latestGrades =
+                getLatestPositiveGradesBySubject(
+                        grades,
+                        null
+                );
+
+        List<Grade> result = new ArrayList<>();
+
+        for (Grade grade : latestGrades.values()) {
+            if (grade.getGradeValue().isNumeric()) {
+                result.add(grade);
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Проверяет последнюю положительную оценку
+     * за квалификационную работу.
+     */
+    private boolean hasExcellentQualificationWork(Gradebook gradebook) {
+        List<Grade> qualificationGrades = getGradesByType(
+                gradebook.getAllGrades(),
+                GradeType.QUALIFICATION_WORK
+        );
+
+        if (qualificationGrades.isEmpty()) {
+            return false;
+        }
+
+        Map<String, Grade> latestGrades =
+                getLatestPositiveGradesBySubject(
+                        qualificationGrades,
+                        GradeType.QUALIFICATION_WORK
+                );
+
+        if (!hasPositiveGradeForEverySubject(
+                qualificationGrades,
+                latestGrades
+        )) {
+            return false;
+        }
+
+        for (Grade grade : latestGrades.values()) {
+            if (grade.getGradeValue() != GradeValue.EXCELLENT) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Возвращает оценки указанного вида контроля.
+     */
+    private List<Grade> getGradesByType(
+            List<Grade> grades,
+            GradeType gradeType
+    ) {
+        List<Grade> result = new ArrayList<>();
+
+        for (Grade grade : grades) {
+            if (grade.getGradeType() == gradeType) {
+                result.add(grade);
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Приводит название дисциплины к единому формату
+     * для корректной группировки оценок.
+     */
+    private String normalizeSubjectName(String name) {
+        return name.trim().toLowerCase(Locale.ROOT);
     }
 }

@@ -18,7 +18,9 @@ public class Semester {
      */
     public Semester(int number) {
         if (number <= 0) {
-            throw new IllegalArgumentException("Номер семестра должен быть положительным");
+            throw new IllegalArgumentException(
+                    "Номер семестра должен быть положительным"
+            );
         }
 
         this.number = number;
@@ -36,13 +38,15 @@ public class Semester {
 
         GradeType type = grade.getGradeType();
 
-        if (type == GradeType.EXAM || type == GradeType.DIFFERENTIATED_CREDIT) {
+        if (type == GradeType.EXAM
+                || type == GradeType.DIFFERENTIATED_CREDIT) {
             throw new IllegalArgumentException(
                     "Экзамены и дифференцированные зачёты необходимо добавлять в ExamSession"
             );
         }
 
         grades.add(grade);
+        grade.getSubject().addGrade(grade);
     }
 
     /**
@@ -50,7 +54,9 @@ public class Semester {
      */
     public void addExamSession(ExamSession examSession) {
         if (examSession == null) {
-            throw new IllegalArgumentException("Экзаменационная сессия не может быть null");
+            throw new IllegalArgumentException(
+                    "Экзаменационная сессия не может быть null"
+            );
         }
 
         examSessions.add(examSession);
@@ -64,7 +70,7 @@ public class Semester {
     }
 
     /**
-     * Возвращает все оценки семестра, включая оценки экзаменационных сессий.
+     * Возвращает все оценки семестра, включая оценки сессий.
      */
     public List<Grade> getGrades() {
         List<Grade> result = new ArrayList<>(grades);
@@ -82,6 +88,8 @@ public class Semester {
      * Возвращает экзаменационные сессии семестра.
      */
     public List<ExamSession> getExamSessions() {
-        return Collections.unmodifiableList(new ArrayList<>(examSessions));
+        return Collections.unmodifiableList(
+                new ArrayList<>(examSessions)
+        );
     }
 }

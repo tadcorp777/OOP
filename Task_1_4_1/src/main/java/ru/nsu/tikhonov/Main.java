@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
+
 import ru.nsu.tikhonov.model.EducationType;
 import ru.nsu.tikhonov.model.ExamSession;
 import ru.nsu.tikhonov.model.Grade;
@@ -221,7 +222,12 @@ public class Main {
         LocalDate date = readDate(scanner, "Дата получения оценки (гггг-мм-дд): ");
 
         try {
-            Subject subject = new Subject(subjectName);
+            Subject subject = gradebook.findSubjectByName(subjectName);
+
+            if (subject == null) {
+                subject = new Subject(subjectName);
+            }
+
             Grade grade = new Grade(subject, gradeType, gradeValue, date);
 
             if (destination == 1) {
@@ -574,7 +580,7 @@ public class Main {
             case PASS:
                 return "Зачтено";
             case FAIL:
-                return "Не зачтено";
+                return "Не сдал";
             default:
                 return "Неизвестная оценка";
         }

@@ -55,7 +55,9 @@ public class Gradebook {
      */
     public List<Semester> getSemesters() {
         List<Semester> result = new ArrayList<>(semesters);
+
         result.sort(Comparator.comparingInt(Semester::getNumber));
+
         return Collections.unmodifiableList(result);
     }
 
@@ -87,5 +89,26 @@ public class Gradebook {
         result.sort(Comparator.comparing(ExamSession::getStartDate));
 
         return Collections.unmodifiableList(result);
+    }
+
+    /**
+     * Ищет предмет по названию среди всех оценок зачётной книжки.
+     */
+    public Subject findSubjectByName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Название дисциплины не может быть пустым"
+            );
+        }
+
+        for (Grade grade : getAllGrades()) {
+            Subject subject = grade.getSubject();
+
+            if (subject.getName().equalsIgnoreCase(name.trim())) {
+                return subject;
+            }
+        }
+
+        return null;
     }
 }

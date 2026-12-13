@@ -19,7 +19,7 @@ public class Student {
             throw new IllegalArgumentException("Форма обучения не может быть null");
         }
 
-        this.fullName = fullName;
+        this.fullName = fullName.trim();
         this.educationType = educationType;
     }
 

@@ -324,4 +324,44 @@ class MainTest {
 
         return output.toString(StandardCharsets.UTF_8);
     }
+
+    /**
+     * Проверяет добавление неудачной попытки,
+     * пересдачу дисциплины и отображение истории оценок.
+     */
+    @Test
+    void handlesSubjectRetake() {
+        String output = runApplication(
+                "Иванов Иван Иванович\n"
+                        + "1\n"
+                        + "1\n"
+                        + "1\n"
+                        + "3\n"
+                        + "1\n"
+                        + "1\n"
+                        + "1\n"
+                        + "Математика\n"
+                        + "7\n"
+                        + "2026-01-05\n"
+                        + "3\n"
+                        + "1\n"
+                        + "1\n"
+                        + "1\n"
+                        + "Математика\n"
+                        + "2\n"
+                        + "2026-01-15\n"
+                        + "4\n"
+                        + "5\n"
+                        + "0\n"
+        );
+
+        assertTrue(output.contains("Не сдал"));
+        assertTrue(output.contains("Хорошо (4)"));
+        assertTrue(
+                output.contains("Средний балл за всё время обучения: 4,00")
+                        || output.contains(
+                        "Средний балл за всё время обучения: 4.00"
+                )
+        );
+    }
 }
