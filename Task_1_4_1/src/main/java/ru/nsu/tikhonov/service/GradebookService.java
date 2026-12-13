@@ -121,12 +121,6 @@ public class GradebookService {
      * Проверяет возможность получения красного диплома.
      */
     public boolean canGetRedDiploma(Gradebook gradebook) {
-        if (gradebook == null) {
-            throw new IllegalArgumentException(
-                    "Зачётная книжка не может быть null"
-            );
-        }
-
         List<Grade> finalGrades = getLastGradesBySubject(gradebook);
 
         if (finalGrades.isEmpty()) {
@@ -136,14 +130,7 @@ public class GradebookService {
         int excellentCount = 0;
 
         for (Grade grade : finalGrades) {
-            GradeValue value = grade.getGradeValue();
-
-            if (value == GradeValue.SATISFACTORY
-                    || value == GradeValue.UNSATISFACTORY) {
-                return false;
-            }
-
-            if (value == GradeValue.EXCELLENT) {
+            if (grade.getGradeValue() == GradeValue.EXCELLENT) {
                 excellentCount++;
             }
         }
@@ -152,38 +139,63 @@ public class GradebookService {
             return false;
         }
 
-        if (hasSatisfactoryExamOrDifferentiatedCredit(gradebook)) {
-            return false;
-        }
-
-        return hasExcellentQualificationWork(gradebook);
+        return hasValidExamAndDifferentiatedCreditGrades(gradebook)
+                && hasExcellentQualificationWork(gradebook);
     }
 
     /**
-     * Проверяет отсутствие итоговых троек по экзаменам
-     * и дифференцированным зачётам.
+     * Проверяет последние положительные результаты экзаменов
+     * и дифференцированных зачётов.
      */
-    private boolean hasSatisfactoryExamOrDifferentiatedCredit(
+    private boolean hasValidExamAndDifferentiatedCreditGrades(
             Gradebook gradebook
     ) {
-        for (GradeType type : List.of(
-                GradeType.EXAM,
-                GradeType.DIFFERENTIATED_CREDIT
-        )) {
-            Map<String, Grade> latestGrades =
-                    getLatestPositiveGradesBySubject(
-                            gradebook.getAllGrades(),
-                            type
-                    );
+        Map<String, List<Grade>> gradesBySubjectAndType = new HashMap<>();
 
-            for (Grade grade : latestGrades.values()) {
-                if (grade.getGradeValue() == GradeValue.SATISFACTORY) {
-                    return true;
+        for (Grade grade : gradebook.getAllGrades()) {
+            GradeType type = grade.getGradeType();
+
+            if (type != GradeType.EXAM
+                    && type != GradeType.DIFFERENTIATED_CREDIT) {
+                continue;
+            }
+
+            String subjectName = grade.getSubject()
+                    .getName()
+                    .trim()
+                    .toLowerCase(Locale.ROOT);
+
+            String key = type.name() + ":" + subjectName;
+
+            gradesBySubjectAndType
+                    .computeIfAbsent(key, unused -> new ArrayList<>())
+                    .add(grade);
+        }
+
+        for (List<Grade> grades : gradesBySubjectAndType.values()) {
+            Grade latestPositiveGrade = null;
+
+            for (Grade grade : grades) {
+                if (!grade.getGradeValue().isPositive()) {
+                    continue;
                 }
+
+                if (latestPositiveGrade == null
+                        || !grade.getDate().isBefore(
+                        latestPositiveGrade.getDate()
+                )) {
+                    latestPositiveGrade = grade;
+                }
+            }
+
+            if (latestPositiveGrade == null
+                    || latestPositiveGrade.getGradeValue()
+                    == GradeValue.SATISFACTORY) {
+                return false;
             }
         }
 
-        return false;
+        return true;
     }
 
     /**
