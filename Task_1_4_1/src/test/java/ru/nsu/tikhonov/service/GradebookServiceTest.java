@@ -44,7 +44,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester firstSemester = new Semester(1);
 
         firstSemester.addGrade(new Grade(
@@ -319,7 +319,7 @@ class GradebookServiceTest {
                 EducationType.PAID
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Subject math = new Subject("Математика");
 
         Semester firstSemester = new Semester(1);
@@ -450,7 +450,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester semester = new Semester(1);
         Subject math = new Subject("Математика");
 
@@ -502,7 +502,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester semester = new Semester(1);
         Subject math = new Subject("Математика");
 
@@ -896,7 +896,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester semester = new Semester(1);
         Subject math = new Subject("Математика");
         ExamSession session = new ExamSession(
@@ -947,7 +947,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester semester = new Semester(1);
         ExamSession session = new ExamSession(
                 LocalDate.of(2026, 1, 1),
@@ -991,7 +991,7 @@ class GradebookServiceTest {
                 EducationType.BUDGET
         );
 
-        Gradebook gradebook = new Gradebook(student);
+        final Gradebook gradebook = new Gradebook(student);
         Semester semester = new Semester(1);
         Subject math = new Subject("Математика");
 

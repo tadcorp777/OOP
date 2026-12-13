@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-
 import ru.nsu.tikhonov.model.EducationType;
 import ru.nsu.tikhonov.model.ExamSession;
 import ru.nsu.tikhonov.model.Grade;
