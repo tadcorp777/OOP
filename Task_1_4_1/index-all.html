@@ -49,7 +49,7 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:Q">Q</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:Q">Q</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="ru/nsu/tikhonov/model/Semester.html#addExamSession(ru.nsu.tikhonov.model.ExamSession)" class="member-name-link">addExamSession(ExamSession)</a> - Method in class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Semester.html" title="class in ru.nsu.tikhonov.model">Semester</a></dt>
@@ -114,6 +114,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Представляет форму обучения студента.</div>
 </dd>
+<dt><a href="ru/nsu/tikhonov/model/Subject.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Subject.html" title="class in ru.nsu.tikhonov.model">Subject</a></dt>
+<dd>
+<div class="block">Проверяет равенство дисциплин по названию.</div>
+</dd>
 <dt><a href="ru/nsu/tikhonov/model/GradeType.html#EXAM" class="member-name-link">EXAM</a> - Enum constant in enum class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/GradeType.html" title="enum class in ru.nsu.tikhonov.model">GradeType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ru/nsu/tikhonov/model/ExamSession.html" class="type-name-link" title="class in ru.nsu.tikhonov.model">ExamSession</a> - Class in <a href="ru/nsu/tikhonov/model/package-summary.html">ru.nsu.tikhonov.model</a></dt>
@@ -131,6 +135,10 @@ loadScripts(document, 'script');</script>
 <dl class="index">
 <dt><a href="ru/nsu/tikhonov/model/GradeValue.html#FAIL" class="member-name-link">FAIL</a> - Enum constant in enum class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/GradeValue.html" title="enum class in ru.nsu.tikhonov.model">GradeValue</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ru/nsu/tikhonov/model/Gradebook.html#findSubjectByName(java.lang.String)" class="member-name-link">findSubjectByName(String)</a> - Method in class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Gradebook.html" title="class in ru.nsu.tikhonov.model">Gradebook</a></dt>
+<dd>
+<div class="block">Ищет предмет по названию среди всех оценок зачётной книжки.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:G">G</h2>
 <dl class="index">
@@ -168,7 +176,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/nsu/tikhonov/model/Semester.html#getGrades()" class="member-name-link">getGrades()</a> - Method in class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Semester.html" title="class in ru.nsu.tikhonov.model">Semester</a></dt>
 <dd>
-<div class="block">Возвращает все оценки семестра, включая оценки экзаменационных сессий.</div>
+<div class="block">Возвращает все оценки семестра, включая оценки сессий.</div>
+</dd>
+<dt><a href="ru/nsu/tikhonov/model/Subject.html#getGrades()" class="member-name-link">getGrades()</a> - Method in class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Subject.html" title="class in ru.nsu.tikhonov.model">Subject</a></dt>
+<dd>
+<div class="block">Возвращает историю всех попыток сдачи дисциплины.</div>
 </dd>
 <dt><a href="ru/nsu/tikhonov/model/Grade.html#getGradeType()" class="member-name-link">getGradeType()</a> - Method in class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Grade.html" title="class in ru.nsu.tikhonov.model">Grade</a></dt>
 <dd>
@@ -239,11 +251,22 @@ loadScripts(document, 'script');</script>
 <div class="block">Представляет возможные значения оценок студента.</div>
 </dd>
 </dl>
+<h2 class="title" id="I:H">H</h2>
+<dl class="index">
+<dt><a href="ru/nsu/tikhonov/model/Subject.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Subject.html" title="class in ru.nsu.tikhonov.model">Subject</a></dt>
+<dd>
+<div class="block">Возвращает хеш-код дисциплины.</div>
+</dd>
+</dl>
 <h2 class="title" id="I:I">I</h2>
 <dl class="index">
 <dt><a href="ru/nsu/tikhonov/model/GradeValue.html#isNumeric()" class="member-name-link">isNumeric()</a> - Method in enum class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/GradeValue.html" title="enum class in ru.nsu.tikhonov.model">GradeValue</a></dt>
 <dd>
 <div class="block">Проверяет, является ли оценка числовой.</div>
+</dd>
+<dt><a href="ru/nsu/tikhonov/model/GradeValue.html#isPositive()" class="member-name-link">isPositive()</a> - Method in enum class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/GradeValue.html" title="enum class in ru.nsu.tikhonov.model">GradeValue</a></dt>
+<dd>
+<div class="block">Проверяет, является ли результат положительным.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
@@ -308,7 +331,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/nsu/tikhonov/model/Subject.html" class="type-name-link" title="class in ru.nsu.tikhonov.model">Subject</a> - Class in <a href="ru/nsu/tikhonov/model/package-summary.html">ru.nsu.tikhonov.model</a></dt>
 <dd>
-<div class="block">Представляет учебную дисциплину.</div>
+<div class="block">Представляет учебную дисциплину и историю попыток её сдачи.</div>
 </dd>
 <dt><a href="ru/nsu/tikhonov/model/Subject.html#%3Cinit%3E(java.lang.String)" class="member-name-link">Subject(String)</a> - Constructor for class ru.nsu.tikhonov.model.<a href="ru/nsu/tikhonov/model/Subject.html" title="class in ru.nsu.tikhonov.model">Subject</a></dt>
 <dd>
@@ -350,7 +373,7 @@ the order they are declared.</div>
 the order they are declared.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:Q">Q</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:Q">Q</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
 </div>
 </body>
 </html>
