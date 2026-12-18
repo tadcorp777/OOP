@@ -20,9 +20,9 @@ public final class CodeBlock extends Element {
      */
     @Override
     public String toMarkdown() {
-        return "```" + lang + "\n" +
-                content + "\n" +
-                "```";
+        return "```" + lang + "\n"
+                + content + "\n"
+                + "```";
     }
 
     /**

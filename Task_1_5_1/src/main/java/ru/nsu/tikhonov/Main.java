@@ -1,7 +1,7 @@
 package ru.nsu.tikhonov;
 
 /**
- * Главный класс
+ * Главный класс.
  */
 public class Main {
 
@@ -133,10 +133,10 @@ public class Main {
 
         checkMarkdown("Таблица",
                 table,
-                "| Name | Age |\n" +
-                        "| -----: | --- |\n" +
-                        "| Alice | 20 |\n" +
-                        "| Bob | 5 |");
+                "| Name | Age |\n"
+                        + "| -----: | --- |\n"
+                        + "| Alice | 20 |\n"
+                        + "| Bob | 5 |");
 
 
         // 9. Проверка CodeBlock
@@ -147,9 +147,9 @@ public class Main {
 
         checkMarkdown("Блок кода",
                 codeBlock,
-                "```java\n" +
-                        "System.out.println(\"Hello!\");\n" +
-                        "```");
+                "```java\n"
+                        + "System.out.println(\"Hello!\");\n"
+                        + "```");
 
 
         // 10. Проверка equals() и hashCode()
@@ -218,9 +218,9 @@ public class Main {
 
         if (!expected.equals(actual)) {
             throw new AssertionError(
-                    name +
-                            "\nОжидалось:\n" + expected +
-                            "\nПолучено:\n" + actual
+                    name
+                            + "\nОжидалось:\n" + expected
+                            + "\nПолучено:\n" + actual
             );
         }
 
