@@ -1,5 +1,8 @@
 package ru.nsu.tikhonov;
 
+/**
+ * Главный класс
+ */
 public class Main {
 
     // позжен будет добавлен КОНСОЛЬНЫЙ ИНТЕРФЕЙС
@@ -7,6 +10,9 @@ public class Main {
 
     private static int passed = 0;
 
+    /**
+     * Запускает программу и выполняет проверки.
+     */
     public static void main(String[] args) {
 
         // 1. Проверка Text
@@ -84,7 +90,7 @@ public class Main {
                 unorderedList,
                 "- Java\n- **Python**");
 
-        ListElements orderedList = new ListElements.Builder()
+        final ListElements orderedList = new ListElements.Builder()
                 .withOrdered(true)
                 .addElement(new Text("Первый"))
                 .addElement(new Text("Второй"))

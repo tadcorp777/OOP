@@ -106,8 +106,8 @@ public final class Table extends Element {
 
         Table table = (Table) obj;
 
-        return Objects.equals(rows, table.rows) &&
-                Objects.equals(alignments, table.alignments);
+        return Objects.equals(rows, table.rows)
+                && Objects.equals(alignments, table.alignments);
     }
 
     /**
@@ -122,9 +122,9 @@ public final class Table extends Element {
      * Проверяет корректность типа выравнивания.
      */
     private static boolean isValidAlignment(String alignment) {
-        return ALIGN_LEFT.equals(alignment) ||
-                ALIGN_RIGHT.equals(alignment) ||
-                ALIGN_CENTER.equals(alignment);
+        return ALIGN_LEFT.equals(alignment)
+                || ALIGN_RIGHT.equals(alignment)
+                || ALIGN_CENTER.equals(alignment);
     }
 
     /**
@@ -248,8 +248,8 @@ public final class Table extends Element {
             } else {
                 if (alignments.size() != columns) {
                     throw new IllegalStateException(
-                            "Количество выравниваний должно совпадать " +
-                                    "с количеством столбцов"
+                            "Количество выравниваний должно совпадать "
+                                    + "с количеством столбцов"
                     );
                 }
 

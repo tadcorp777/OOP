@@ -1,4 +1,3 @@
-
 package ru.nsu.tikhonov;
 
 import java.util.Objects;
@@ -39,8 +38,8 @@ public final class Image extends Element {
 
         Image image = (Image) obj;
 
-        return Objects.equals(description, image.description) &&
-                Objects.equals(url, image.url);
+        return Objects.equals(description, image.description)
+                && Objects.equals(url, image.url);
     }
 
     /**

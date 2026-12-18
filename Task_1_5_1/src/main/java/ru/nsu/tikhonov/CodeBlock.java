@@ -40,8 +40,8 @@ public final class CodeBlock extends Element {
 
         CodeBlock codeBlock = (CodeBlock) obj;
 
-        return Objects.equals(content, codeBlock.content) &&
-                Objects.equals(lang, codeBlock.lang);
+        return Objects.equals(content, codeBlock.content)
+                && Objects.equals(lang, codeBlock.lang);
     }
 
     /**

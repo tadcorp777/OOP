@@ -2,7 +2,11 @@ package ru.nsu.tikhonov;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Набор unit-тестов для проверки Markdown-библиотеки.
@@ -647,7 +651,7 @@ class MarkdownTest {
                 .addElement(new Text("A"))
                 .build();
 
-        ListElements ordered = new ListElements.Builder()
+        final ListElements ordered = new ListElements.Builder()
                 .withOrdered(true)
                 .addElement(new Text("A"))
                 .addElement(new Text("B"))
@@ -776,10 +780,10 @@ class MarkdownTest {
                 .build();
 
         assertEquals(
-                "| Index | Random |\n" +
-                        "| -----: | ------ |\n" +
-                        "| 1 | 8 |\n" +
-                        "| 2 | 5 |",
+                "| Index | Random |\n"
+                        + "| -----: | ------ |\n"
+                        + "| 1 | 8 |\n"
+                        + "| 2 | 5 |",
                 table.toMarkdown()
         );
     }
@@ -800,9 +804,9 @@ class MarkdownTest {
                 .build();
 
         assertEquals(
-                "| A | B | C |\n" +
-                        "| ---: | --- | :---: |\n" +
-                        "| 1 | 2 | 3 |",
+                "| A | B | C |\n"
+                        + "| ---: | --- | :---: |\n"
+                        + "| 1 | 2 | 3 |",
                 table.toMarkdown()
         );
     }
@@ -818,9 +822,9 @@ class MarkdownTest {
                 .build();
 
         assertEquals(
-                "| Name |\n" +
-                        "| ----- |\n" +
-                        "| Alice |",
+                "| Name |\n"
+                        + "| ----- |\n"
+                        + "| Alice |",
                 table.toMarkdown()
         );
     }
@@ -836,9 +840,9 @@ class MarkdownTest {
                 .build();
 
         assertEquals(
-                "| Name | Value |\n" +
-                        "| ----- | ------ |\n" +
-                        "| Alice | **10** |",
+                "| Name | Value |\n"
+                        + "| ----- | ------ |\n"
+                        + "| Alice | **10** |",
                 table.toMarkdown()
         );
     }
