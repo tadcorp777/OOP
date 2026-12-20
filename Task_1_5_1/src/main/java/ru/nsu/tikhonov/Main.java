@@ -9,8 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import static java.awt.SystemColor.text;
-
 /**
  * Главный класс консольного приложения для создания Markdown-документов.
  */
@@ -321,7 +319,7 @@ public class Main {
 
         int choice = readInt("Выберите тип списка: ");
 
-        boolean ordered = choice == 1;
+        final boolean ordered = choice == 1;
 
         List<String> lines = new ArrayList<>();
 
@@ -441,7 +439,7 @@ public class Main {
             }
         }
 
-        Table.Builder builder = new Table.Builder()
+        final Table.Builder builder = new Table.Builder()
                 .withAlignments(alignments)
                 .addRow((Object[]) headers);
 

@@ -199,9 +199,8 @@ public final class Table extends Element {
                 );
             }
 
-            // Проверяем количество столбцов
-            if (!rows.isEmpty() &&
-                    values.length != rows.getFirst().size()) {
+            if (!rows.isEmpty()
+                    && values.length != rows.getFirst().size()) {
                 throw new IllegalArgumentException(
                         "Количество столбцов должно совпадать"
                 );

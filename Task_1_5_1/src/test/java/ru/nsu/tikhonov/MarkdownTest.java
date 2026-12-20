@@ -1054,9 +1054,9 @@ class MarkdownTest {
                 .build();
 
         assertEquals(
-                "```java\n" +
-                        "System.out.println(\"Hello!\");\n" +
-                        "```",
+                "```java\n"
+                        + "System.out.println(\"Hello!\");\n"
+                        + "```",
                 codeBlock.toMarkdown()
         );
     }
